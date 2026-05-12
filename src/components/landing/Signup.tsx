@@ -63,7 +63,7 @@ export function Signup() {
             }}
             placeholder="you@example.com"
             disabled={status === "loading" || status === "done"}
-            className="h-14 w-full flex-1 rounded-full border border-black/20 bg-white px-6 text-base text-black placeholder:text-black/40 focus:border-black focus:outline-none disabled:opacity-50"
+            className="h-14 w-full flex-1 appearance-none rounded-full border border-black/20 bg-white px-6 text-base text-black shadow-none placeholder:text-black/40 focus:border-black focus:outline-none disabled:opacity-50"
             aria-label="Email address"
           />
           <button

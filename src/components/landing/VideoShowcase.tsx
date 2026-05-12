@@ -56,11 +56,40 @@ const FAN_X = 22; // px per step
 const FAN_Y = 8; // px arc drop per step
 
 export function VideoShowcase() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(Math.floor((examples.length - 1) / 2));
   const [muted, setMuted] = useState(true);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+
+  const next = () => setActive((a) => Math.min(a + 1, examples.length - 1));
+  const prev = () => setActive((a) => Math.max(a - 1, 0));
+
+  // Swipe handling for mobile
+  const touchStartX = useRef<number | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+  };
+
+  // Keyboard arrows
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!inView) return;
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [inView]);
 
   // Only play while section is on screen
   useEffect(() => {
@@ -105,26 +134,34 @@ export function VideoShowcase() {
             a feed someone actually thought about.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-black/60">
-            tap a card to bring it forward — fan it out like a deck. every
-            clip was chosen by a real person. nothing here is trying to hack
-            your attention. just things worth watching.
+            for the soul. no nudity, no rage bait, no jealousy traps —
+            nothing here is built to pull you off course. just pure,
+            uplifting content that leaves you better than it found you.
           </p>
         </div>
 
         <div className="mt-12 grid items-center gap-10 md:mt-20 md:grid-cols-2 md:gap-20">
           {/* Fan stack — מניפה */}
-          <div className="relative flex h-[500px] items-center justify-center md:h-[640px]">
+          <div
+            className="relative flex h-[500px] touch-pan-y items-center justify-center md:h-[640px]"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
             <div className="relative h-[480px] w-[260px] md:h-[560px] md:w-[300px]">
               {examples.map((ex, i) => {
-                const offset = i - active;
+                // Symmetric fan: every card has a fixed position centered around the middle of the deck
+                const center = (examples.length - 1) / 2;
+                const offset = i - center;
                 const abs = Math.abs(offset);
-                const isActive = offset === 0;
+                const isActive = i === active;
                 const rotate = offset * FAN_ANGLE;
                 const x = offset * FAN_X;
                 const y = abs * FAN_Y;
-                const scale = isActive ? 1 : 0.9 - abs * 0.03;
-                const z = 30 - abs;
-                const opacity = abs > 3 ? 0 : 1;
+                const scale = isActive ? 1.04 : 0.94 - abs * 0.02;
+                // Symmetric stack: cards closer to the center sit on top, outer cards behind.
+                // Active card always above all.
+                const z = isActive ? 100 : Math.round((examples.length - abs) * 10);
+                const opacity = 1;
 
                 return (
                   <button
@@ -164,15 +201,27 @@ export function VideoShowcase() {
                 );
               })}
 
-              {/* Volume toggle — pinned to the active card */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMuted((m) => !m);
-                }}
-                aria-label={muted ? "Unmute" : "Mute"}
-                className="absolute top-4 right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25"
-              >
+              {/* Volume toggle — overlay that exactly tracks the active card's transform */}
+              {(() => {
+                const offset = active - (examples.length - 1) / 2;
+                const abs = Math.abs(offset);
+                return (
+                  <div
+                    className="pointer-events-none absolute inset-0 z-[200] origin-bottom"
+                    style={{
+                      transform: `translate(${offset * FAN_X}px, ${abs * FAN_Y}px) rotate(${offset * FAN_ANGLE}deg) scale(1.04)`,
+                      transition: "transform 500ms ease-out",
+                    }}
+                  >
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMuted((m) => !m);
+                      }}
+                      aria-label={muted ? "Unmute" : "Mute"}
+                      style={{ transform: `rotate(${-offset * FAN_ANGLE}deg)` }}
+                      className="pointer-events-auto absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25"
+                    >
                 {muted ? (
                   <svg
                     width="18"
@@ -204,7 +253,10 @@ export function VideoShowcase() {
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                   </svg>
                 )}
-              </button>
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
@@ -247,18 +299,6 @@ export function VideoShowcase() {
         </div>
       </div>
 
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }

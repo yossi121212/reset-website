@@ -179,6 +179,11 @@
   100% { transform: translate(8vw, 12vh) scale(0.9); }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 /* Hide scrollbar for cleaner look */
 body::-webkit-scrollbar,
 main::-webkit-scrollbar {

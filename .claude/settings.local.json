@@ -28,7 +28,18 @@
       "Bash(/usr/local/bin/brew:*)",
       "Bash(/opt/homebrew/bin/gh auth status)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(/opt/homebrew/bin/gh repo create reset-website --public --source=. --remote=origin --push)",
+      "Bash(git commit:*)",
+      "mcp__94de3623-b8d7-4e89-ae34-b5f697815877__list_teams",
+      "mcp__94de3623-b8d7-4e89-ae34-b5f697815877__deploy_to_vercel",
+      "Bash(/opt/homebrew/bin/vercel:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(kill:*)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(git checkout:*)",
+      "Bash(pkill:*)",
+      "Bash(ffprobe:*)"
     ]
   }
 }
