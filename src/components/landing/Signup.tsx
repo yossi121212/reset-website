@@ -52,31 +52,75 @@ export function Signup() {
 
         <form
           onSubmit={onSubmit}
-          className="mx-auto mt-10 flex w-full max-w-lg flex-col gap-3 sm:flex-row"
+          className="mx-auto mt-10 w-full max-w-lg"
         >
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (status === "error") setStatus("idle");
-            }}
-            placeholder="you@example.com"
-            disabled={status === "loading" || status === "done"}
-            className="h-14 w-full flex-1 appearance-none rounded-full border border-black/20 bg-white px-6 text-base text-black shadow-none placeholder:text-black/40 focus:border-black focus:outline-none disabled:opacity-50"
-            aria-label="Email address"
-          />
-          <button
-            type="submit"
-            disabled={status === "loading" || status === "done"}
-            className="h-14 w-full rounded-full bg-black px-7 text-base font-medium text-white transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 sm:w-auto"
-          >
-            {status === "loading"
-              ? "Sending..."
-              : status === "done"
-                ? "You're in"
-                : "Request invite"}
-          </button>
+          {/* Mobile: unified pill with embedded arrow */}
+          <div className="relative sm:hidden">
+            <input
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status === "error") setStatus("idle");
+              }}
+              placeholder="you@example.com"
+              disabled={status === "loading" || status === "done"}
+              className="h-14 w-full appearance-none rounded-full border border-black/15 bg-white pl-6 pr-16 text-base text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] placeholder:text-black/35 focus:border-black/60 focus:outline-none focus:ring-4 focus:ring-black/5 disabled:opacity-50"
+              aria-label="Email address"
+            />
+            <button
+              type="submit"
+              disabled={status === "loading" || status === "done"}
+              aria-label="Request invite"
+              className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black text-white transition-transform active:scale-95 disabled:opacity-50"
+            >
+              {status === "loading" ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="animate-spin">
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
+              ) : status === "done" ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              )}
+            </button>
+          </div>
+
+          {/* Desktop: input + labeled button side-by-side */}
+          <div className="hidden gap-3 sm:flex">
+            <input
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status === "error") setStatus("idle");
+              }}
+              placeholder="you@example.com"
+              disabled={status === "loading" || status === "done"}
+              className="h-14 w-full flex-1 appearance-none rounded-full border border-black/15 bg-white px-6 text-base text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] placeholder:text-black/35 focus:border-black/60 focus:outline-none focus:ring-4 focus:ring-black/5 disabled:opacity-50"
+              aria-label="Email address"
+            />
+            <button
+              type="submit"
+              disabled={status === "loading" || status === "done"}
+              className="h-14 rounded-full bg-black px-7 text-base font-medium text-white transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+            >
+              {status === "loading"
+                ? "Sending..."
+                : status === "done"
+                  ? "You're in"
+                  : "Request invite"}
+            </button>
+          </div>
         </form>
 
         {status === "error" && (

@@ -12,12 +12,17 @@ export function Hero() {
   const hasInteractedRef = useRef(false);
   const inViewRef = useRef(true);
 
-  // Force muted autoplay
+  // Force muted autoplay — retry on canplay if first attempt is blocked
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
     video.play().catch(() => {});
+    const onCanPlay = () => {
+      if (video.paused) video.play().catch(() => {});
+    };
+    video.addEventListener("canplay", onCanPlay);
+    return () => video.removeEventListener("canplay", onCanPlay);
   }, []);
 
   // Unmute on first user interaction (browsers require gesture for audio)

@@ -1,5 +1,6 @@
 import { Hero } from "@/components/landing/Hero";
 import { VideoShowcase } from "@/components/landing/VideoShowcase";
+import { AppFeatures } from "@/components/landing/AppFeatures";
 import { Signup } from "@/components/landing/Signup";
 import { Footer } from "@/components/landing/Footer";
 
@@ -8,6 +9,7 @@ export default function LandingPage() {
     <main className="min-h-screen bg-white text-black">
       <Hero />
       <VideoShowcase />
+      <AppFeatures />
       {/* Shared flower background spanning signup + footer */}
       <div className="relative hidden md:block">
         <img
