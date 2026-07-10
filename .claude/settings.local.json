@@ -40,7 +40,25 @@
       "Bash(git checkout:*)",
       "Bash(pkill:*)",
       "Bash(ffprobe:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(claude:*)",
+      "Bash(gtimeout 8 claude remote-control:*)",
+      "Bash(echo:*)",
+      "Bash(python3:*)",
+      "Bash(npx next *)",
+      "Bash(npx eslint *)",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__list_projects",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__get_cost",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__confirm_cost",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__create_project",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__apply_migration",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__get_project_url",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__get_publishable_keys",
+      "mcp__4cb06d09-3295-4e77-8868-9fe9f04c01e9__execute_sql",
+      "mcp__94de3623-b8d7-4e89-ae34-b5f697815877__list_projects",
+      "mcp__94de3623-b8d7-4e89-ae34-b5f697815877__get_project",
+      "Bash(git check-ignore:*)",
+      "Bash(git rev-list:*)"
     ]
   }
 }

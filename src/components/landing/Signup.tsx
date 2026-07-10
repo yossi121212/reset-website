@@ -4,19 +4,44 @@ import { useState } from "react";
 
 export function Signup() {
   const [email, setEmail] = useState("");
+  // Honeypot — a hidden field real users never touch. Bots tend to fill it.
+  const [company, setCompany] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle",
   );
+  const [errorMsg, setErrorMsg] = useState("Please enter a valid email address.");
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !email.includes("@")) {
+      setErrorMsg("Please enter a valid email address.");
       setStatus("error");
       return;
     }
     setStatus("loading");
-    // Placeholder — wire to backend later
-    setTimeout(() => setStatus("done"), 700);
+
+    try {
+      const res = await fetch("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          company,
+        }),
+      });
+
+      if (!res.ok) {
+        setErrorMsg("Something went wrong. Please try again.");
+        setStatus("error");
+        return;
+      }
+    } catch {
+      setErrorMsg("Something went wrong. Please try again.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("done");
   }
 
   return (
@@ -54,6 +79,19 @@ export function Signup() {
           onSubmit={onSubmit}
           className="mx-auto mt-10 w-full max-w-lg"
         >
+          {/* Honeypot — visually hidden, off-tab, ignored by real users.
+              A filled value on submit flags the request as a bot. */}
+          <input
+            type="text"
+            name="company"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute left-[-9999px] h-0 w-0 opacity-0"
+          />
+
           {/* Mobile: unified pill with embedded arrow */}
           <div className="relative sm:hidden">
             <input
@@ -124,9 +162,7 @@ export function Signup() {
         </form>
 
         {status === "error" && (
-          <p className="mt-4 text-sm text-red-600">
-            Please enter a valid email address.
-          </p>
+          <p className="mt-4 text-sm text-red-600">{errorMsg}</p>
         )}
         {status === "done" && (
           <p className="mt-4 text-sm text-black/60">

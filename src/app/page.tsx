@@ -1,6 +1,8 @@
 import { Hero } from "@/components/landing/Hero";
-import { VideoShowcase } from "@/components/landing/VideoShowcase";
+import { PainPoint } from "@/components/landing/PainPoint";
 import { AppFeatures } from "@/components/landing/AppFeatures";
+import { Playlists } from "@/components/landing/Playlists";
+import { MoodGraph } from "@/components/landing/MoodGraph";
 import { Signup } from "@/components/landing/Signup";
 import { Footer } from "@/components/landing/Footer";
 
@@ -8,8 +10,10 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen bg-white text-black">
       <Hero />
-      <VideoShowcase />
+      <PainPoint />
       <AppFeatures />
+      <Playlists />
+      <MoodGraph />
       {/* Shared flower background spanning signup + footer */}
       <div className="relative hidden md:block">
         <img

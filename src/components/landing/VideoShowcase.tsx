@@ -131,12 +131,12 @@ export function VideoShowcase() {
             what&apos;s inside
           </span>
           <h2 className="mt-4 font-heading text-4xl leading-[1.1] tracking-tight md:text-6xl">
-            a feed someone actually thought about.
+            a playlist someone actually thought about.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-black/60">
             for the soul. no nudity, no rage bait, no jealousy traps —
             nothing here is built to pull you off course. just pure,
-            uplifting content that leaves you better than it found you.
+            uplifting videos that leave you better than they found you.
           </p>
         </div>
 

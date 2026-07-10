@@ -143,8 +143,8 @@ export function Hero() {
         </h1>
 
         <p className="mt-6 max-w-2xl text-base text-white/80 md:text-lg">
-          Reset is a quiet scroll. Stoic thought, ancient wisdom, and short
-          motivational stories — no noise, no algorithms designed to keep you
+          Reset is a playlist for your mind. Press play and let one motivational
+          video flow into the next — no noise, no algorithm designed to keep you
           hooked.
         </p>
 
