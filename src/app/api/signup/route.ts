@@ -1,4 +1,7 @@
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
+
+// Never statically evaluated — this route always runs per request.
+export const dynamic = "force-dynamic";
 
 // Where the "new signup" heads-up is delivered.
 const NOTIFY_TO = "yossimolcho@gmail.com";
@@ -37,7 +40,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { error } = await supabase.from("signups").insert({ email });
+  const { error } = await getSupabase().from("signups").insert({ email });
 
   // 23505 = unique violation: already on the waitlist, still a success for
   // the visitor — and we skip re-notifying the owner for repeat submits.

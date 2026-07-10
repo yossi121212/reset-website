@@ -1,9 +1,24 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
+// Lazy singleton — the client is only built on first use (at request time),
+// never at import/build time. That keeps `next build` from crashing when the
+// env vars aren't present in the build environment.
+let client: SupabaseClient | null = null;
 
-// Public client — used from the browser to insert waitlist signups.
-// Row Level Security allows insert-only, so this key can add an email
-// but can never read the list back.
-export const supabase = createClient(supabaseUrl, supabaseKey);
+export function getSupabase(): SupabaseClient {
+  if (client) return client;
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error(
+      "Supabase env vars missing: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
+    );
+  }
+
+  // Public client — used to insert waitlist signups. Row Level Security
+  // allows insert-only, so this key can add an email but never read the list.
+  client = createClient(supabaseUrl, supabaseKey);
+  return client;
+}
